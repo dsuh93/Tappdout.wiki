@@ -9,8 +9,11 @@
 | `password_digest` | string  | not null                  |
 | `created_at`    | datetime  | not null                  |
 | `updated_at`    | datetime  | not null                  |
-- index on username, unique: true
-- index on session_token, unique: true
+- index on `username, unique: true`
+- index on `session_token, unique: true`
+- `user` has many `checkins`
+- `user` has many `comments`
+- `user` has many `toasts`
 
 ## `checkins`
 | **column**      | **data type** | **details**                        |
@@ -20,27 +23,32 @@
 | `description` | string    | not null                       |
 | `user_id`     | integer   | not null, indexed, foreign key |
 | `drink_id`    | integer   | not null, indexed, foreign key |
-| `brewery_id`  | integer   | not null, indexed, foreign key |
 | `created_at`  | datetime  | not null                       |
 | `updated_at`  | datetime  | not null                       |
-- user_id references users, indexed
-- drink_id references drinks, indexed
-- brewery_id references breweries, indexed
+- `user_id` references `users`
+- `drink_id` references `drinks`
+- index on `user_id`
+- index on `drink_id`
+- `checkin` has many `toasts`
+- `checkin` has many `comments`
+
 
 ## `drinks`
 | **column**    | **data type** | **details**               |
 |---------------|---------------|---------------------------|
 | `id`          | integer       | not null, primary key     |
 | `drink_name`  | string        | not null, indexed, unique |
-| `brewery_id`  | integer       | not null, indexed         |
+| `brewery_id`  | integer       | not null, indexed, unique |
 | `abv`         | integer       | not null                  |
 | `ibu`         | integer       | not null                  |
 | `style`       | string        | not null                  |
 | `description` | string        | not null                  |
 | `created_at`  | datetime      | not null                  |
 | `updated_at`  | datetime      | not null                  |
-- drink_name is indexed and unique
-- brewery_id references breweries, indexed
+- index on `drink_name, unique: true`
+- index on `brewery_id, unique: true`
+- `brewery_id` references `breweries`
+- `drink` has many `checkins`
 
 ## `breweries`
 | **column**        | **data type** | **details**               |
@@ -48,13 +56,18 @@
 | `id`              | integer       | not null, primary key     |
 | `brewery_name`    | string        | not null, indexed, unique |
 | `brewery_type`    | string        | not null, indexed         |
-| `brewery_country` | string        | not null, indexed         |
+| `country`         | string        | not null, indexed         |
 | `city`            | string        | not null, indexed         |
 | `state`           | string        | not null, indexed         |
 | `created_at`      | datetime      | not null                  |
 | `updated_at`      | datetime      | not null                  |
-- brewery_name is unique
-- brewery_type, brewery_country, city, and state are indexed
+- index on `brewery_name, unique: true`
+- index on `brewery_type`
+- index on `country`
+- index on `city`
+- index on `state`
+- `brewery_name` has many `drinks`
+- `brewery_name` has many `checkins` through `drinks`
 
 ## `toasts`
 | **column**   | **data type** | **details**               |
@@ -65,8 +78,10 @@
 | `checkin_id` | integer       | not null, indexed, unique |
 | `created_at` | datetime      | not null                  |
 | `updated_at` | datetime      | not null                  |
-- user_id references users, indexed and unique
-- checkin_id references checkins, indexed and unique
+- `user_id` references `users`
+- `checkin_id` references `checkins`
+- index on `user_id, unique: true`
+- index on `checkin_id, unique: true`
 
 ## `comments`
 | **column**   | **data type** | **details**               |
@@ -77,5 +92,7 @@
 | `checkin_id` | integer       | not null, indexed, unique |
 | `created_at` | datetime      | not null                  |
 | `updated_at` | datetime      | not null                  |
-- user_id references users, indexed and unique
-- checkin_id references checkins, indexed and unique
+- `user_id` references `users`
+- `checkin_id` references `checkins`
+- index on `user_id, unique: true`
+- index on `checkin_id, unique: true`
