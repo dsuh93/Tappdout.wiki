@@ -3,7 +3,7 @@ Welcome to the Tappdout wiki!
 #Tappdout Design Documents
 ---
 Tappdout Live
-- MVP List
+- [MVP List](https://github.com/dsuh93/Tappdout/wiki/MVP-List)
 - Schema
 - Sample State
 - Frontend routes and components
