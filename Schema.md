@@ -6,7 +6,7 @@
 | `id`           | integer   | not null, primary key     |
 | `username`      | string    | not null, indexed, unique |
 | `session_token` | string    | not null, indexed, unique |
-| `password_digest` | string  | not null
+| `password_digest` | string  | not null                  |
 | `created_at`    | datetime  | not null                  |
 | `updated_at`    | datetime  | not null                  |
 - index on username, unique: true
@@ -25,6 +25,7 @@
 | `updated_at`  | datetime  | not null                       |
 - user_id references users, indexed
 - drink_id references drinks, indexed
+- brewery_id references breweries, indexed
 
 ## `drinks`
 | **column**    | **data type** | **details**               |
@@ -38,8 +39,43 @@
 | `description` | string        | not null                  |
 | `created_at`  | datetime      | not null                  |
 | `updated_at`  | datetime      | not null                  |
-- user_id references users
-- checkin_id references checkins
-- index on [:checkin_id, :user_id], unique: true
+- drink_name is indexed and unique
+- brewery_id references breweries, indexed
 
-## `brewery`
+## `breweries`
+| **column**        | **data type** | **details**               |
+|-------------------|---------------|---------------------------|
+| `id`              | integer       | not null, primary key     |
+| `brewery_name`    | string        | not null, indexed, unique |
+| `brewery_type`    | string        | not null, indexed         |
+| `brewery_country` | string        | not null, indexed         |
+| `city`            | string        | not null, indexed         |
+| `state`           | string        | not null, indexed         |
+| `created_at`      | datetime      | not null                  |
+| `updated_at`      | datetime      | not null                  |
+- brewery_name is unique
+- brewery_type, brewery_country, city, and state are indexed
+
+## `toasts`
+| **column**   | **data type** | **details**               |
+|--------------|---------------|---------------------------|
+| `id`         | integer       | not null, primary key     |
+| `status`     | boolean       | not null                  |
+| `user_id`    | integer       | not null, indexed, unique |
+| `checkin_id` | integer       | not null, indexed, unique |
+| `created_at` | datetime      | not null                  |
+| `updated_at` | datetime      | not null                  |
+- user_id references users, indexed and unique
+- checkin_id references checkins, indexed and unique
+
+## `comments`
+| **column**   | **data type** | **details**               |
+|--------------|---------------|---------------------------|
+| `id`         | integer       | not null, primary key     |
+| `body`       | string        | not null, indexed         |
+| `user_id`    | integer       | not null, indexed, unique |
+| `checkin_id` | integer       | not null, indexed, unique |
+| `created_at` | datetime      | not null                  |
+| `updated_at` | datetime      | not null                  |
+- user_id references users, indexed and unique
+- checkin_id references checkins, indexed and unique
