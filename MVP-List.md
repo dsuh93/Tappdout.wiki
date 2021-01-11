@@ -51,4 +51,4 @@
 - Badges (1 day)
     - users earn badges for number of checkins
 
-### 7. Production README (01/22/21, 0.5 days)
+### 7. Production README (01/29/21, 0.5 days)
