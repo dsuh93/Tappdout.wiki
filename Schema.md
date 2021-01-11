@@ -38,7 +38,7 @@
 |---------------|---------------|---------------------------|
 | `id`          | integer       | not null, primary key     |
 | `drink_name`  | string        | not null, indexed, unique |
-| `brewery_id`  | integer       | not null, indexed, unique, foreign key|
+| `brewery_id`  | integer       | not null, indexed, foreign key|
 | `abv`         | integer       | not null                  |
 | `ibu`         | integer       | not null                  |
 | `style`       | string        | not null                  |
