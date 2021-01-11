@@ -38,7 +38,7 @@
 |---------------|---------------|---------------------------|
 | `id`          | integer       | not null, primary key     |
 | `drink_name`  | string        | not null, indexed, unique |
-| `brewery_id`  | integer       | not null, indexed, unique |
+| `brewery_id`  | integer       | not null, indexed, unique, foreign key|
 | `abv`         | integer       | not null                  |
 | `ibu`         | integer       | not null                  |
 | `style`       | string        | not null                  |
@@ -74,25 +74,25 @@
 |--------------|---------------|---------------------------|
 | `id`         | integer       | not null, primary key     |
 | `status`     | boolean       | not null                  |
-| `toaster_id` | integer       | not null, indexed, unique |
-| `checkin_id` | integer       | not null, indexed, unique |
+| `toaster_id` | integer       | not null, indexed, foreign_key |
+| `checkin_id` | integer       | not null, indexed, foreign key |
 | `created_at` | datetime      | not null                  |
 | `updated_at` | datetime      | not null                  |
 - `toaster_id` references `users`
 - `checkin_id` references `checkins`
-- index on `user_id, unique: true`
-- index on `checkin_id, unique: true`
+- index on `user_id`
+- index on `checkin_id`
 
 ## `comments`
 | **column**   | **data type** | **details**               |
 |--------------|---------------|---------------------------|
 | `id`         | integer       | not null, primary key     |
 | `body`       | string        | not null                  |
-| `author_id`  | integer       | not null, indexed, unique |
-| `checkin_id` | integer       | not null, indexed, unique |
+| `author_id`  | integer       | not null, indexed, foreign key |
+| `checkin_id` | integer       | not null, indexed, foreign key |
 | `created_at` | datetime      | not null                  |
 | `updated_at` | datetime      | not null                  |
 - `author_id` references `users`
 - `checkin_id` references `checkins`
-- index on `user_id, unique: true`
-- index on `checkin_id, unique: true`
+- index on `user_id`
+- index on `checkin_id`
