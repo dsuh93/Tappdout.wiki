@@ -11,9 +11,9 @@
 | `updated_at`    | datetime  | not null                  |
 - index on `username, unique: true`
 - index on `session_token, unique: true`
-- `user` has many `checkins`
-- `user` has many `comments`
-- `user` has many `toasts`
+- has many `checkins`
+- has many `comments`
+- has many `toasts`
 
 ## `checkins`
 | **column**      | **data type** | **details**                        |
@@ -29,8 +29,8 @@
 - `drink_id` references `drinks`
 - index on `user_id`
 - index on `drink_id`
-- `checkin` has many `toasts`
-- `checkin` has many `comments`
+- has many `toasts`
+- has many `comments`
 
 
 ## `drinks`
@@ -48,7 +48,7 @@
 - index on `drink_name, unique: true`
 - index on `brewery_id, unique: true`
 - `brewery_id` references `breweries`
-- `drink` has many `checkins`
+- has many `checkins`
 
 ## `breweries`
 | **column**        | **data type** | **details**               |
@@ -74,11 +74,11 @@
 |--------------|---------------|---------------------------|
 | `id`         | integer       | not null, primary key     |
 | `status`     | boolean       | not null                  |
-| `user_id`    | integer       | not null, indexed, unique |
+| `toaster_id` | integer       | not null, indexed, unique |
 | `checkin_id` | integer       | not null, indexed, unique |
 | `created_at` | datetime      | not null                  |
 | `updated_at` | datetime      | not null                  |
-- `user_id` references `users`
+- `toaster_id` references `users`
 - `checkin_id` references `checkins`
 - index on `user_id, unique: true`
 - index on `checkin_id, unique: true`
@@ -88,11 +88,11 @@
 |--------------|---------------|---------------------------|
 | `id`         | integer       | not null, primary key     |
 | `body`       | string        | not null                  |
-| `user_id`    | integer       | not null, indexed, unique |
+| `author_id`  | integer       | not null, indexed, unique |
 | `checkin_id` | integer       | not null, indexed, unique |
 | `created_at` | datetime      | not null                  |
 | `updated_at` | datetime      | not null                  |
-- `user_id` references `users`
+- `author_id` references `users`
 - `checkin_id` references `checkins`
 - index on `user_id, unique: true`
 - index on `checkin_id, unique: true`
