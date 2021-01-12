@@ -10,7 +10,8 @@
         drinkId: 39,
         createdAt: "01-11-20 07:00:00" [note to PM, still need to figure out whether this is the datetime format i want to use],
         toasts: [1],
-        comments: [1]
+        comments: [1],
+        checkin_img: "insert/url/here/photo.img" [note to PM, still figuring out where photos are coming from]
       },
       2: {
         rating: 4.0
@@ -19,19 +20,22 @@
         drinkId: 47,
         createdAt: "01-11-20 08:00:00"
         toasts: [2],
-        comments: [2]
+        comments: [2],
+        checkin_img: "insert/url/here/photo.img" [note to PM, still figuring out where photos are coming from]
       }
     },
     users: {
       12: {
         id: 12,
         username: "Thor Odinson",
-        checkins: [1]
+        checkins: [1],
+        profile_img: "insert/url/here/photo.img" [note to PM, still figuring out where photos are coming from]
       },
       7: {
         id: 7,
         username: "Ron Swanson",
-        checkins: [2]
+        checkins: [2],
+        profile_img: "insert/url/here/photo.img" [note to PM, still figuring out where photos are coming from]
       }
     },
     toasts: {
@@ -69,7 +73,8 @@
         ibu: 65,
         style: "India Pale Ale",
         description: "Balanced, soft, and juicy. Hopped with Citra, Centennial, and Galaxy.",
-        checkins: [1]
+        checkins: [1],
+        drink_img: "insert/url/here/photo.img" [note to PM, still figuring out where photos are coming from]
       },
       47: {
         id: 47,
@@ -79,7 +84,8 @@
         ibu: 0 [note for PM, this will end up saying "no IBU"],
         style: "Ale",
         description: "" [note for PM, this will just be blank],
-        checkins: [2]
+        checkins: [2],
+        drink_img: "" [note to PM, default img should be here]
       }
     },
     breweries: {
@@ -90,7 +96,8 @@
         country: "United States",
         city: "Athens",
         state: "Georgia",
-        drinks: [39]
+        drinks: [39],
+        brewery_img: "insert/url/here/photo.img"
       },
       25: {
         id: 25,
@@ -100,6 +107,7 @@
         city: "Middleton",
         state: "Greater Manchester England",
         drinks: [47] [note to PM: considering showing avg ratings, will need a has many through association i think...],
+        brewery_img: "" [note to PM: default image goes here]
       }
     }
   },
