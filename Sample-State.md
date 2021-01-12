@@ -21,7 +21,7 @@
         createdAt: "01-11-20 08:00:00"
         toasts: [2],
         comments: [2],
-        checkin_img: "insert/url/here/photo.img" [note to PM, still figuring out where photos are coming from]
+        checkin_img: "" [note to PM: if no photo, then checkin won't have photo, just a blank space]
       }
     },
     users: {
@@ -35,7 +35,7 @@
         id: 7,
         username: "Ron Swanson",
         checkins: [2],
-        profile_img: "insert/url/here/photo.img" [note to PM, still figuring out where photos are coming from]
+        profile_img: "assets/photos/default_profile.img" [note to PM, will use a default profile img for profiles without pictures]
       }
     },
     toasts: {
@@ -85,7 +85,7 @@
         style: "Ale",
         description: "" [note for PM, this will just be blank],
         checkins: [2],
-        drink_img: "" [note to PM, default img should be here]
+        drink_img: "assets/photos/default_drink.img" [note to PM, default img should be here]
       }
     },
     breweries: {
@@ -97,7 +97,7 @@
         city: "Athens",
         state: "Georgia",
         drinks: [39],
-        brewery_img: "insert/url/here/photo.img"
+        brewery_img: "insert/url/here/photo.img" [note to PM: still figuring out where img will come from"
       },
       25: {
         id: 25,
@@ -107,7 +107,7 @@
         city: "Middleton",
         state: "Greater Manchester England",
         drinks: [47] [note to PM: considering showing avg ratings, will need a has many through association i think...],
-        brewery_img: "" [note to PM: default image goes here]
+        brewery_img: "assets/photos/default_brewery.img"
       }
     }
   },
