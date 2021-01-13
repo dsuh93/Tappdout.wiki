@@ -1,11 +1,11 @@
 #Backend Routes
----
+
 ## HTML
----
+
 - `GET/` `StaticPagesController#root`
 
 ## API Endpoints
----
+
 ### `users`
 - `GET/api/users`: returns an index for users and showing recent checkins in the news feed [note to PM, data will be used to generate a feed that shows most recent checkins onward]
 - `GET/api/user/:userId`: returns user profile information, recent checkins, total checkins, and profile picture
