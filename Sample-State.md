@@ -11,7 +11,7 @@
         createdAt: "01-11-20 07:00:00" [note to PM, still need to figure out whether this is the datetime format i want to use],
         toasts: [1],
         comments: [1],
-        checkin_img: "insert/url/here/photo.img" [note to PM, still figuring out where photos are coming from]
+        checkinImg: "/assets/photos/default_checkin.img"
       },
       2: {
         rating: 4.0
@@ -21,33 +21,39 @@
         createdAt: "01-11-20 08:00:00"
         toasts: [2],
         comments: [2],
-        checkin_img: "" [note to PM: if no photo, then checkin won't have photo, just a blank space]
+        checkinImg: "/assets/photos/default_checkin.img"
       }
     },
     users: {
       12: {
         id: 12,
-        username: "Thor Odinson",
+        username: "Strongest Avenger",
+        firstName: "Thor",
+        lastName: "Odinson",
+        email: "godofthunder@gmail.com",
         checkins: [1],
-        profile_img: "insert/url/here/photo.img" [note to PM, still figuring out where photos are coming from]
+        profileImg: "assets/photos/default_profile.img"
       },
       7: {
         id: 7,
-        username: "Ron Swanson",
+        username: "Duke Silver",
+        firstName: "Ron",
+        lastName: "Swanson",
+        email: "holdmybeer@gmail.com",
         checkins: [2],
-        profile_img: "assets/photos/default_profile.img" [note to PM, will use a default profile img for profiles without pictures]
+        profileImg: "assets/photos/default_profile.img"
       }
     },
     toasts: {
       1: {
         id: 1,
-        toaster_id: 7,
-        checkin_id: 1
+        toasterId: 7,
+        checkinId: 1
       },
       2: {
         id: 2,
-        toaster_id: 12,
-        checkin_id: 2
+        toasterId: 12,
+        checkinId: 2
       }
     },
     comments: {
@@ -67,46 +73,46 @@
     drinks: {
       39: {
         id: 39,
-        drink_name: "Tropicalia",
-        brewery_id: 19,
+        drinkName: "Tropicalia",
+        breweryId: 19,
         abv: 6.6,
         ibu: 65,
         style: "India Pale Ale",
         description: "Balanced, soft, and juicy. Hopped with Citra, Centennial, and Galaxy.",
         checkins: [1],
-        drink_img: "insert/url/here/photo.img" [note to PM, still figuring out where photos are coming from]
+        avgRating: 3.75,
+        drinkImg: "assets/photos/default_drink.img"
       },
       47: {
         id: 47,
-        drink_name: "Harvest Ale",
-        brewery_id: 25,
+        drinkName: "Harvest Ale",
+        breweryId: 25,
         abv: 11.5,
         ibu: 0 [note for PM, this will end up saying "no IBU"],
         style: "Ale",
         description: "" [note for PM, this will just be blank],
         checkins: [2],
-        drink_img: "assets/photos/default_drink.img" [note to PM, default img should be here]
+        avgRating: 4.15,
+        drinkImg: "assets/photos/default_drink.img"
       }
     },
     breweries: {
       19: {
         id: 19,
-        brewery_name: "Creature Comforts Brewing Company",
-        brewery_type: "Regional Brewery",
-        country: "United States",
-        city: "Athens",
-        state: "Georgia",
+        breweryName: "Creature Comforts Brewing Company",
+        breweryType: "Regional Brewery",
+        location: "Athens, Georgia, United States",
         drinks: [39],
-        brewery_img: "insert/url/here/photo.img" [note to PM: still figuring out where img will come from"
+        avgRating: 4.10,
+        breweryImg: "assets/photos/default_brewery.img"
       },
       25: {
         id: 25,
-        brewery_name: "JW Lees and Co",
-        brewery_type: "Micro Brewery",
-        country: "England",
-        city: "Middleton",
-        state: "Greater Manchester England",
-        drinks: [47] [note to PM: considering showing avg ratings, will need a has many through association i think...],
+        breweryName: "JW Lees and Co",
+        breweryType: "Micro Brewery",
+        location: "Middleton, Greater Manchester, England",
+        drinks: [47],
+        avgRating: 3.95,
         brewery_img: "assets/photos/default_brewery.img"
       }
     }
@@ -114,7 +120,6 @@
   ui: {
     loading: true/false,
     modal: true/false,
-    toast: true/false
   },
   errors: {
     login: ["Sorry, incorrect login information, please try again"],
