@@ -8,7 +8,7 @@
 
 ### `users`
 - `GET/api/users/:id`: returns user profile information and profile picture
-- `GET/api/users/:id/drinks`: returns all drinks user has checkedin for
+- `GET/api/users/:id/checkins/:drink_id`: returns all drinks user has checkedin for
 - `GET/api/users/:id/checkins`: returns all checkins for user profile
 - `POST/api/users`: sign up
 
@@ -38,8 +38,8 @@
 
 ---
 ### `checkins`
-- `GET/api/checkins`: returns relevant checkins (filtered by `created_at`)
-- `GET/api/checkins/:id`: returns a information for a checkin show page
+- `GET/api/checkins`: returns relevant checkins (filtered by `created_at`), includes toasts and comments
+- `GET/api/checkins/:id`: returns a information for a checkin show page, including number of toasts and comments
 - `POST/api/checkins`: create a checkin
 - `DELETE/api/checkins/:id`: delete a checkin
 
