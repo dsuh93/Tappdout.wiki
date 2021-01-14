@@ -1,20 +1,51 @@
 # Frontend Routes
+- Components are organized as follows:
+  - `Root`
+    - `App`
+      - `NavBar`
+        - `SearchBar`
+      - (main components goes here)
+      - `Footer`
+
+The following routes, defined in `App`, will render components between `NavBar` and `Footer`.
 - `/`
-    - `Homepage`
-- `/login`
-    - `SessionForm`
+  - `Splash`
 - `/signup`
-    - `SessionForm`
-- `/feed`
-    - `CheckinIndex`
-        - `CheckinIndexItem`
-- `/users/:userId`
-    - `ProfileComponent`
-    - `CheckinIndex` (filtered by authorId)
-        - `CheckinIndexItem`
-- `/checkins/new`
-    - `CheckinForm`
-- `/checkins/:checkinId`
-    - `CheckinShow`
-- `/checkins/:checkinId/edit
-    - `CheckinForm`
+  - `SessionForm`
+- `/login`
+  - `LoginForm`
+---
+- `/home` (note to PM: equivalent to /thepub on Untappd)
+  - `CheckinIndex`
+    - `CheckinIndexItem`
+  - `DrinksTopFive` (note to PM: this might be a bonus)
+    - `DrinksTopFiveItem`
+---
+- `/drinks` (note to PM: clicking Top Rated in nav_bar directs to this route, a tab with beers is default selected showing the beers index)
+  - `DrinksIndex`
+    - `DrinksIndexItem`
+- `/drinks/:id`
+  - `DrinksShow`
+  - `DrinksCheckins` (shows checkins if drinkId matches drink id)
+    - `DrinksCheckinsItem` (sorted by created_at)
+- `/drinks/:id/new_checkin`
+  - `CheckinForm` (note to PM: i want to make this a modal, not sure if that's possible without creating a whole new frontend route)
+- `/drinks/:id/edit`
+  - `DrinksEditForm`
+---
+- `/breweries` (note to PM: this is the other tab next to beers under Top Rated)
+  - `BreweriesIndex`
+    - `BreweriesIndexItem`
+- `/breweries/:id`
+  - `BreweriesShow`
+  - `BreweriesCheckins` (shows checkins if breweryId matches brewery)
+    - `BreweriesCheckinsItems` (sorted by created_at)
+- `/breweries/:id/new_drink`
+  - `DrinkForm` (users can only create new beers from the brewery show page)
+---
+- `/users/:id`
+  - `UsersShow`
+  - `UsersCheckinsIndex`
+    - `UsersCheckinsIndexItem`
+  - `UsersListsIndex`
+    - `UsersListsIndexItem`
