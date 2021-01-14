@@ -1,0 +1,20 @@
+# Frontend Routes
+- `/`
+    - `Homepage`
+- `/login`
+    - `SessionForm`
+- `/signup`
+    - `SessionForm`
+- `/feed`
+    - `CheckinIndex`
+        - `CheckinIndexItem`
+- `/users/:userId`
+    - `ProfileComponent`
+    - `CheckinIndex` (filtered by authorId)
+        - `CheckinIndexItem`
+- `/checkins/new`
+    - `CheckinForm`
+- `/checkins/:checkinId`
+    - `CheckinShow`
+- `/checkins/:checkinId/edit
+    - `CheckinForm`
