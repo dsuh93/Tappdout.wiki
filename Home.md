@@ -5,6 +5,6 @@ Welcome to the Tappdout wiki!
 Tappdout Live
 - [MVP List](https://github.com/dsuh93/Tappdout/wiki/MVP-List)
 - [Schema](https://github.com/dsuh93/Tappdout/wiki/Schema)
-- Sample State
+- [Sample State](https://github.com/dsuh93/Tappdout/wiki/Sample-State)
 - Frontend routes and components
 - Backend Routs
