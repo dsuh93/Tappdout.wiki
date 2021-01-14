@@ -9,6 +9,7 @@
         userId: 12,
         drinkId: 39,
         createdAt: "01-11-20 07:00:00" [note to PM, still need to figure out whether this is the datetime format i want to use],
+        totalToasts: 1,
         toasts: [1],
         comments: [1],
         checkinImg: "/assets/photos/default_checkin.img"
@@ -18,7 +19,8 @@
         description: "I regret nothing. The end"
         userId: 7,
         drinkId: 47,
-        createdAt: "01-11-20 08:00:00"
+        createdAt: "01-11-20 08:00:00",
+        totalToasts: 1,
         toasts: [2],
         comments: [2],
         checkinImg: "/assets/photos/default_checkin.img"
