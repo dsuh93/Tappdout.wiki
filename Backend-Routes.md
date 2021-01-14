@@ -7,8 +7,9 @@
 ## API Endpoints
 
 ### `users`
-- `GET/api/users`: returns an index for users and showing recent checkins in the news feed [note to PM, data will be used to generate a feed that shows most recent checkins onward]
-- `GET/api/user/:userId`: returns user profile information, recent checkins, total checkins, and profile picture
+- `GET/api/users/:id`: returns user profile information and profile picture
+- `GET/api/users/:id/drinks`: returns all drinks user has checkedin for
+- `GET/api/users/:id/checkins`: returns all checkins for user profile
 - `POST/api/users`: sign up
 
 ---
@@ -18,16 +19,22 @@
 
 ---
 ### `drinks`
-- `GET/api/drinks`: returns a list of drinks for the search bar
-- `GET/api/drinks/:id`: returns the show page for a specific drink, data includes name, brewery_id, type, average ratings, description, total ratings, total checkins, and number of checkins by current user
+- `GET/api/drinks`: returns a list of drinks for the drinks index
+- `GET/api/drinks/:id`: returns the show page for a specific drink, data includes name, brewery_id, type, average ratings, description, total ratings, avg ratings, total checkins, and number of checkins by current user
 - `POST/api/drinks`: create a drink
 - `PATCH/api/drinks/:id`: edit and update a drink
 - `DELETE/api/drinks/:id`: delete a drink
+- `GET/api/drinks/:id/checkins`: returns index of all checkins for drink show page (nested)
 
 ---
 ### `brewery`
 - `GET/api/breweries`: returns a list of breweries for the search bar
-- `GET/api/breweries/:id`: returns a show page for a specific brewery, data includes name, logo, city, state, country, average ratings, total beers
+- `GET/api/breweries/:id`: returns a show page for a specific brewery, data includes name, logo, location, average ratings, total beers
+- `POST/api/breweries`: create a brewery
+- `PATCH/api/breweries/:id`: edit a brewery
+- `DELETE/api/breweries/:id`: delete a brewery
+- `GET/api/breweries/:id/checkins`: returns index of all checkins for brewery show page (nested)
+- `GET/api/breweries/:id/drinks`: returns all drinks for brewery show page (nested)
 
 ---
 ### `checkins`
@@ -39,6 +46,7 @@
 ---
 ### `comments`
 - `POST/api/comments`: create a comment
+- `PATCH/api/comments/:id`: edit a comment
 - `DELETE/api/comments:id`: delete a comment
 
 ---
@@ -47,5 +55,4 @@
 ` `DELETE/api/toasts/:id`: untoast a checkin
 
 ---
-note: breweries will not need a POST because it will already be seeded with an external api (once i figure out how to do that).
 note: comments and toasts don't include a `GET` route because these routes render the `api/checkins/show.json.jbuilder` view
