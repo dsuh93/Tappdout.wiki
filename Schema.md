@@ -1,16 +1,21 @@
 # Postgres Database Schema
 
 ## `users`
-| **column**        | **data type** | **details**         |
-|---------------|-----------|-----------------------------|
-| `id`           | integer   | not null, primary key      |
-| `username`      | string    | not null, indexed, unique |
-| `session_token` | string    | not null, indexed, unique |
-| `password_digest` | string  | not null                  |
-| `created_at`    | datetime  | not null                  |
-| `updated_at`    | datetime  | not null                  |
+| **column**       | **data type** | **details**           |
+|------------------|-----------|---------------------------|
+| `id`             | integer   | not null, primary key     |
+| `username`       | string    | not null, indexed, unique |
+| `first_name`     | string    | not null, indexed,        |
+| `last_name`      | string    | not null, indexed,        |
+| `email`          | string    | not null, indexed, unique |
+| `session_token`  | string    | not null, indexed, unique |
+| `password_digest`| string    | not null                  |
+| `created_at`     | datetime  | not null                  |
+| `updated_at`     | datetime  | not null                  |
+- index on `[:first_name, :last_name]`
 - index on `username, unique: true`
 - index on `session_token, unique: true`
+- index on `email, unique: true`
 - has many `checkins`
 - has many `comments`
 - has many `toasts`
@@ -42,14 +47,14 @@
 | `id`          | integer       | not null, primary key         |
 | `drink_name`  | string        | not null, indexed, unique     |
 | `brewery_id`  | integer       | not null, indexed, foreign key|
-| `abv`         | integer       | not null                      |
-| `ibu`         | integer       | not null                      |
+| `abv`         | integer       |                               |
+| `ibu`         | integer       |                               |
 | `style`       | string        | not null                      |
-| `description` | string        | not null                      |
+| `description` | string        |                               |
 | `created_at`  | datetime      | not null                      |
 | `updated_at`  | datetime      | not null                      |
 - index on `drink_name, unique: true`
-- index on `brewery_id, unique: true`
+- index on `brewery_id`
 - `brewery_id` references `breweries`
 - has many `checkins`
 
@@ -59,24 +64,18 @@
 | `id`              | integer       | not null, primary key     |
 | `brewery_name`    | string        | not null, indexed, unique |
 | `brewery_type`    | string        | not null, indexed         |
-| `country`         | string        | not null, indexed         |
-| `city`            | string        | not null, indexed         |
-| `state`           | string        | not null, indexed         |
+| `location`        | string        | not null                  |
 | `created_at`      | datetime      | not null                  |
 | `updated_at`      | datetime      | not null                  |
 - index on `brewery_name, unique: true`
 - index on `brewery_type`
-- index on `country`
-- index on `city`
-- index on `state`
-- `brewery_name` has many `drinks`
-- `brewery_name` has many `checkins`
+- has many `drinks`
+- has many `checkins`
 
 ## `toasts`
 | **column**   | **data type** | **details**                    |
 |--------------|---------------|--------------------------------|
 | `id`         | integer       | not null, primary key          |
-| `status`     | boolean       | not null                       |
 | `toaster_id` | integer       | not null, indexed, foreign_key |
 | `checkin_id` | integer       | not null, indexed, foreign key |
 | `created_at` | datetime      | not null                       |
