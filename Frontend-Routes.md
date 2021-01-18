@@ -18,11 +18,17 @@ The following routes, defined in `App`, will render components between `NavBar` 
 - `/home` (note to PM: equivalent to /thepub on Untappd)
   - `CheckinIndex`
     - `CheckinIndexItem`
-    - `CheckinCommentsIndex`
-      - `CheckinCommentsIndexItem`
-    - `CommentForm`
+    - `CommentsIndex`
+      - `CommentsIndexItem`
+    - `CommentForm` (modal)
   - `DrinksTopFive` (note to PM: this might be a bonus)
     - `DrinksTopFiveItem`
+---
+- `/checkins/:checkinId` (checkin show page)
+  - `CheckinShow`
+    - `CommentsIndex`
+      - `CommentsIndexItem`
+    - `CommentForm` (modal)
 ---
 - `/drinks` (note to PM: clicking Top Rated in nav_bar directs to this route, a tab with beers is default selected showing the beers index)
   - `DrinksIndex`
