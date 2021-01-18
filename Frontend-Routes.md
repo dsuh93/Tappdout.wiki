@@ -2,7 +2,7 @@
 - Components are organized as follows:
   - `Root`
     - `App`
-      - `NavBar`
+      - `NavBar` (only shows when user is logged in)
         - `SearchBar`
       - (main components goes here)
       - `Footer`
