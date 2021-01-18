@@ -18,6 +18,8 @@ The following routes, defined in `App`, will render components between `NavBar` 
 - `/home` (note to PM: equivalent to /thepub on Untappd)
   - `CheckinIndex`
     - `CheckinIndexItem`
+    - `CheckinCommentsIndex`
+      - `CheckinCommentsIndexItem`
     - `CommentForm`
   - `DrinksTopFive` (note to PM: this might be a bonus)
     - `DrinksTopFiveItem`
