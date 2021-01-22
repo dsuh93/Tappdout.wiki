@@ -6,7 +6,7 @@
 - users can sign up, sign in, log out with a demo login provided
 - features such as check-ins, drinks CRUD, and home page only available after logging in  
 
-### 3. Drinks CRUD (1/22/21, 2 days)
+### 3. Beers CRUD (1/22/21, 2 days)
 - allow user to add a new beer from brewery show page
 - users can create beer with the following:
     - beer name, brewery name (dropdown selection), ABV, IBU (names are mandatory)
