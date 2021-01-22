@@ -41,11 +41,11 @@
 - has many `comments`
 
 
-## `drinks`
+## `beers`
 | **column**    | **data type** | **details**                   |
 |---------------|---------------|-------------------------------|
 | `id`          | integer       | not null, primary key         |
-| `drink_name`  | string        | not null, indexed, unique     |
+| `beer_name`  | string        | not null, indexed, unique     |
 | `brewery_id`  | integer       | not null, indexed, foreign key|
 | `abv`         | integer       |                               |
 | `ibu`         | integer       |                               |
@@ -53,7 +53,7 @@
 | `description` | string        |                               |
 | `created_at`  | datetime      | not null                      |
 | `updated_at`  | datetime      | not null                      |
-- index on `drink_name, unique: true`
+- index on `beer_name, unique: true`
 - index on `brewery_id`
 - `brewery_id` references `breweries`
 - has many `checkins`
