@@ -21,8 +21,8 @@ The following routes, defined in `App`, will render components between `NavBar` 
     - `CommentsIndex`
       - `CommentsIndexItem`
     - `CommentForm` (modal)
-  - `DrinksTopFive` (note to PM: this might be a bonus)
-    - `DrinksTopFiveItem`
+  - `BeersTopFive` (note to PM: this might be a bonus)
+    - `BeersTopFiveItem`
 ---
 - `/checkins/:checkinId` (checkin show page)
   - `CheckinShow`
@@ -30,17 +30,17 @@ The following routes, defined in `App`, will render components between `NavBar` 
       - `CommentsIndexItem`
     - `CommentForm` (modal)
 ---
-- `/drinks` (note to PM: clicking Top Rated in nav_bar directs to this route, a tab with beers is default selected showing the beers index)
-  - `DrinksIndex`
-    - `DrinksIndexItem`
-- `/drinks/:id`
-  - `DrinksShow`
-  - `DrinksCheckins` (shows checkins if drinkId matches drink id)
-    - `DrinksCheckinsItem` (sorted by created_at)
-- `/drinks/:id/new_checkin`
+- `/beers` (note to PM: clicking Top Rated in nav_bar directs to this route, a tab with beers is default selected showing the beers index)
+  - `BeersIndex`
+    - `BeersIndexItem`
+- `/beers/:id`
+  - `BeersShow`
+  - `BeersCheckins` (shows checkins if drinkId matches drink id)
+    - `BeersCheckinsItem` (sorted by created_at)
+- `/beers/:id/new_checkin`
   - `CheckinForm` (note to PM: i want to make this a modal, not sure if that's possible without creating a whole new frontend route)
-- `/drinks/:id/edit`
-  - `DrinksEditForm`
+- `/beers/:id/edit`
+  - `BeersEditForm`
 ---
 - `/breweries` (note to PM: this is the other tab next to beers under Top Rated)
   - `BreweriesIndex`
@@ -49,8 +49,8 @@ The following routes, defined in `App`, will render components between `NavBar` 
   - `BreweriesShow`
   - `BreweriesCheckins` (shows checkins if breweryId matches brewery)
     - `BreweriesCheckinsItems` (sorted by created_at)
-- `/breweries/:id/new_drink`
-  - `DrinkForm` (users can only create new beers from the brewery show page)
+- `/breweries/:id/new_beer`
+  - `BeerForm` (users can only create new beers from the brewery show page)
 ---
 - `/users/:id`
   - `UsersShow`
