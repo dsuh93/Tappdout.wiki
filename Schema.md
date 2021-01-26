@@ -27,16 +27,13 @@
 | `rating`      | integer   | not null                       |
 | `description` | string    | not null                       |
 | `user_id`     | integer   | not null, indexed, foreign key |
-| `beer_id`    | integer   | not null, indexed, foreign key |
-| `brewery_id`  | integer   | not null, indexed, foreign key |
+| `beer_id`     | integer   | not null, indexed, foreign key |
 | `created_at`  | datetime  | not null                       |
 | `updated_at`  | datetime  | not null                       |
 - `user_id` references `users`
 - `drink_id` references `drinks`
-- `brewery_id` references `breweries`
 - index on `user_id`
 - index on `beer_id`
-- index on `brewery_id`
 - has many `toasts`
 - has many `comments`
 
@@ -70,7 +67,7 @@
 - index on `brewery_name, unique: true`
 - index on `brewery_type`
 - has many `beers`
-- has many `checkins`
+- has many `checkins` through `beers`
 
 ## `toasts`
 | **column**   | **data type** | **details**                    |
