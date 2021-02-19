@@ -52,7 +52,7 @@
 ---
 ### `toasts`
 - `POST/api/toasts`: toast a checkin
-` `DELETE/api/toasts/:id`: untoast a checkin
+- `DELETE/api/toasts/:id`: untoast a checkin
 
 ---
 note: comments and toasts don't include a `GET` route because these routes render the `api/checkins/show.json.jbuilder` view
